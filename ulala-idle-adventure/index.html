@@ -52,6 +52,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 .card-desc{font-size:.75em;color:var(--sub);margin-top:3px;line-height:1.4}
 .card-status{display:inline-block;font-size:.65em;padding:2px 7px;border-radius:10px;margin-top:6px;background:var(--blue3);color:#fff}
 .card-status.wip{background:#7a5500}
+.guide-card.disabled{opacity:.5;cursor:default;pointer-events:none}
 
 .info-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:.83em;color:var(--sub);line-height:1.7}
 .info-box strong{color:var(--blue2)}
@@ -82,26 +83,67 @@ footer a{color:var(--blue);text-decoration:none}
   <h1>Ulala: Idle Adventure</h1>
   <p>選擇你想查看的攻略</p>
   <div class="tags">
-    <span class="htag">放置RPG</span>
-    <span class="htag">卡牌戰鬥</span>
-    <span class="htag">餐廳經營</span>
+    <span class="htag">放置 RPG</span>
+    <span class="htag">卡牌</span>
+    <span class="htag">MMORPG</span>
+    <span class="htag">多人聯機</span>
+    <span class="htag">角色扮演</span>
   </div>
 </div>
 
 <main>
-  <div class="section-label">攻略分類</div>
+  <div class="section-label">玩法攻略</div>
   <div class="guide-grid">
 
     <a class="guide-card" href="./restaurant.html">
       <div class="card-cover">🍳</div>
       <div class="card-body">
         <div class="card-name">烏拉餐廳</div>
-        <div class="card-desc">卡牌制餐廳經營戰鬥模式完整攻略</div>
+        <div class="card-desc">卡牌制餐廳戰鬥、牌組規劃、顧客策略</div>
         <span class="card-status">更新中</span>
       </div>
     </a>
 
-    <!-- 未來新增其他模式攻略 -->
+    <div class="guide-card disabled">
+      <div class="card-cover">⚔️</div>
+      <div class="card-body">
+        <div class="card-name">狩獵挑戰</div>
+        <div class="card-desc">狩獵挑戰賽策略與隊伍配置</div>
+        <span class="card-status wip">待更新</span>
+      </div>
+    </div>
+
+    <div class="guide-card disabled">
+      <div class="card-cover">🍖</div>
+      <div class="card-body">
+        <div class="card-name">料理系統</div>
+        <div class="card-desc">料理配方與屬性加成</div>
+        <span class="card-status wip">待更新</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label" style="margin-top:20px">養成系統</div>
+  <div class="guide-grid">
+
+    <div class="guide-card disabled">
+      <div class="card-cover">🐾</div>
+      <div class="card-body">
+        <div class="card-name">寵物系統</div>
+        <div class="card-desc">寵物培養與戰鬥加成</div>
+        <span class="card-status wip">待更新</span>
+      </div>
+    </div>
+
+    <div class="guide-card disabled">
+      <div class="card-cover">👥</div>
+      <div class="card-body">
+        <div class="card-name">公會</div>
+        <div class="card-desc">公會系統與合作玩法</div>
+        <span class="card-status wip">待更新</span>
+      </div>
+    </div>
 
   </div>
 
