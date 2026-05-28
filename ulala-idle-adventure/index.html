@@ -56,6 +56,16 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 .info-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:.83em;color:var(--sub);line-height:1.7}
 .info-box strong{color:var(--blue2)}
 
+.link-list{display:flex;flex-direction:column;gap:8px;margin-bottom:0}
+.ext-link{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;text-decoration:none;color:var(--text);transition:.18s;
+}
+.ext-link:hover{border-color:var(--blue);background:var(--bg3)}
+.link-icon{font-size:1.2em;width:28px;text-align:center;flex-shrink:0;color:var(--blue2)}
+.link-name{font-weight:700;font-size:.88em}
+.link-desc{font-size:.75em;color:var(--sub);margin-top:1px}
 footer{text-align:center;font-size:.72em;color:var(--dim);padding:20px 16px;border-top:1px solid var(--border);margin-top:8px}
 footer a{color:var(--blue);text-decoration:none}
 </style>
@@ -95,7 +105,23 @@ footer a{color:var(--blue);text-decoration:none}
 
   </div>
 
-  <div class="info-box">
+  <div class="section-label" style="margin-top:24px">官方連結</div>
+  <div class="link-list">
+    <a class="ext-link" href="https://play.google.com/store/apps/details?id=tw.txwy.and.wll&hl=zh_TW" target="_blank" rel="noopener">
+      <span class="link-icon">▶</span>
+      <div><div class="link-name">Google Play</div><div class="link-desc">Android 下載</div></div>
+    </a>
+    <a class="ext-link" href="https://www.taptap.cn/app/133684/topic" target="_blank" rel="noopener">
+      <span class="link-icon">🎮</span>
+      <div><div class="link-name">TapTap</div><div class="link-desc">社群討論 / 攻略</div></div>
+    </a>
+    <a class="ext-link" href="https://www.facebook.com/ulala.txwy.tw/?locale=zh_TW" target="_blank" rel="noopener">
+      <span class="link-icon">f</span>
+      <div><div class="link-name">Facebook 粉絲頁</div><div class="link-desc">官方台灣公告</div></div>
+    </a>
+  </div>
+
+  <div class="info-box" style="margin-top:20px">
     <strong>關於本站</strong><br>
     個人遊戲心得整理，持續更新中。<br>
     如有錯誤歡迎回報。
