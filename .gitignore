@@ -1,0 +1,7 @@
+# 暫存測試，不進 git
+暫存不要commit/
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+node_modules/
