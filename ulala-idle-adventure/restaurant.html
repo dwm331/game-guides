@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .topbar a{color:var(--blue);text-decoration:none;font-size:.85em;white-space:nowrap;font-weight:600}
 .topbar h2{flex:1;font-size:.9em;font-weight:700;color:var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ── Section nav (anchor links) ── */
+/* ── Section nav ── */
 .secnav{
   background:var(--bg2);border-bottom:1px solid var(--border);
   padding:8px 12px;display:flex;gap:6px;overflow-x:auto;
@@ -88,6 +88,8 @@ th{background:var(--bg4);color:var(--blue2);padding:7px 10px;text-align:left;fon
 td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--bg3)}
+.num{text-align:center;color:var(--sub);font-size:.9em;min-width:36px}
+.lock{opacity:.65}
 
 /* ── Tags ── */
 .tag{display:inline-block;font-size:.68em;padding:1px 6px;border-radius:4px;margin:1px;font-weight:600;white-space:nowrap}
@@ -98,7 +100,10 @@ tr:hover td{background:var(--bg3)}
 .p{background:#1a0028;color:var(--purple);border:1px solid #4a0080}
 .y{background:#1a1200;color:var(--gold);border:1px solid #5a3a00}
 .rec{color:var(--gold)}
+.rec2{color:var(--orange);font-weight:700}
+.rec1{color:#a38a2a}
 .bad{color:var(--red);font-weight:700}
+.dim{color:var(--dim);font-size:.85em}
 
 /* ── Alert ── */
 .alert{border-radius:8px;padding:10px 13px;margin:8px 0;font-size:.83em;line-height:1.6}
@@ -128,6 +133,20 @@ tr:hover td{background:var(--bg3)}
 .pt{font-weight:700;font-size:.85em;margin-bottom:1px}
 .pd{font-size:.76em;color:var(--sub)}
 
+/* ── Customer response cards ── */
+.resp-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.resp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.resp-head{font-weight:700;font-size:.85em;margin-bottom:4px}
+.resp-threat{font-size:.76em;color:var(--sub);margin-bottom:6px}
+.resp-rows{display:flex;flex-direction:column;gap:3px}
+.resp-row{display:flex;gap:6px;font-size:.78em;align-items:flex-start}
+.resp-lbl{min-width:42px;color:var(--blue2);font-weight:700;flex-shrink:0;padding-top:1px}
+.resp-val{color:var(--text);line-height:1.5}
+
+/* ── Spice note ── */
+.spice-note{background:var(--bg2);border:1.5px solid var(--purple);border-radius:8px;padding:11px 13px;margin:8px 0}
+.spice-note h4{color:var(--purple);font-size:.82em;font-weight:700;margin-bottom:6px}
+
 /* ── Mistakes ── */
 .mistakes{display:flex;flex-direction:column;gap:4px;margin:8px 0}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -144,7 +163,6 @@ tr:hover td{background:var(--bg3)}
 
 footer{text-align:center;font-size:.72em;color:var(--dim);padding:20px 16px;border-top:1px solid var(--border)}
 footer a{color:var(--blue);text-decoration:none}
-
 </style>
 </head>
 <body>
@@ -154,7 +172,6 @@ footer a{color:var(--blue);text-decoration:none}
   <h2>🍳 烏拉餐廳 攻略</h2>
 </div>
 
-<!-- Section nav: anchor links -->
 <nav class="secnav">
   <a href="#rules">📋 基礎規則</a>
   <a href="#catalog">📖 圖鑑</a>
@@ -212,7 +229,7 @@ footer a{color:var(--blue);text-decoration:none}
     <strong>升星：</strong>美味值大幅提升（煙燻培根 ★1=27 → ★10=2107，約78倍）。優先升核心主力牌。
   </div>
 
-  <h3>料理 & 烹煮規則</h3>
+  <h3>料理 &amp; 烹煮規則</h3>
   <div class="tw"><table>
     <tr><td>料理 = 同一台上的<strong>食材＋調料＋工具</strong></td></tr>
     <tr><td>調料卡<strong>必須先有食材卡</strong>才能放</td></tr>
@@ -251,79 +268,91 @@ footer a{color:var(--blue);text-decoration:none}
 <summary><span class="icon">📖</span><span class="label">二、圖鑑</span><span class="cnt">63 張｜已解鎖 26</span><span class="arr">›</span></summary>
 <div class="section-body">
 
-  <h3>🥩 食材卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td><strong>龍紋牛肋</strong></td><td><span class="tag r">辛辣30</span><span class="tag p">沉重</span></td><td><span class="rec">⭐⭐⭐⭐⭐ 核心</span></td></tr>
-    <tr><td>椒鹽雞翅</td><td><span class="tag r">辛辣8</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>煙燻培根</td><td><span class="tag p">沉重</span></td><td><span class="rec">⭐⭐⭐ 墊底</span></td></tr>
-    <tr><td>番茄炒蛋</td><td><span class="tag b">守護1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>咕嚕煎蛋</td><td><span class="tag o">蓄力2</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>全麥吐司</td><td><span class="tag g">輕鬆</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>日式壽司</td><td><span class="tag b">抽牌3</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>月光貝肉</td><td><span class="tag g">分發1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>琥光魚片</td><td><span class="tag g">疊放1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>巨葉捲心</td><td><span class="tag y">一次性</span><span class="tag b">保留觸發</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>清蒸南瓜</td><td><span class="tag y">一次性</span></td><td>⭐⭐</td></tr>
-    <tr><td>法棍</td><td><span class="tag o">點綴2</span></td><td>⭐⭐</td></tr>
-    <tr><td>奶香蛋捲</td><td>觸發效果</td><td>⭐⭐</td></tr>
-    <tr><td>紅酒牛排</td><td><span class="tag r">辛辣3</span><span class="tag y">虛無</span></td><td><span class="bad">✗ 虛無</span></td></tr>
-    <tr><td>咖哩飯糰</td><td><span class="tag r">壓力5</span></td><td><span class="bad">✗ 傷自己</span></td></tr>
-  </table></div>
-
-  <h3>🥩 食材卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>炙烤火腿 🔒</td><td><span class="tag r">辛辣102</span></td><td><span class="rec">⭐⭐ 最強食材</span></td></tr>
-    <tr><td>荷王蟹 🔒</td><td><span class="tag r">辛辣68</span><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>九味大醺 🔒</td><td><span class="tag r">辛辣60</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>佛跳牆 🔒</td><td><span class="tag g">分發2</span><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>天山雪運 🔒</td><td><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>黃金炒飯 🔒</td><td>若提交，輕鬆2</td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>巨無霸堡 🔒</td><td><span class="tag g">分發2</span></td><td><span class="rec">⭐</span></td></tr>
-  </table></div>
-
-  <h3>🧂 調料卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td><strong>辣椒油</strong></td><td><span class="tag r">辛辣45</span></td><td><span class="rec">⭐⭐⭐⭐⭐ 必帶</span></td></tr>
-    <tr><td>食鹽</td><td><span class="tag b">守護1</span><span class="tag b">保留</span></td><td><span class="rec">⭐⭐⭐⭐</span></td></tr>
-    <tr><td>烏拉肉醬</td><td><span class="tag o">點綴</span><span class="tag b">守護P5</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐⭐</span></td></tr>
-    <tr><td>番茄醬</td><td><span class="tag p">鎮靜3</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>白砂糖</td><td>條件鎮靜</td><td>⭐⭐</td></tr>
-    <tr><td>花生油</td><td><span class="tag o">點綴</span><span class="tag g">強效18</span></td><td>⭐⭐</td></tr>
-    <tr><td>奶油</td><td><span class="tag o">點綴</span><span class="tag o">蓄力</span></td><td>⭐⭐</td></tr>
-  </table></div>
-
-  <h3>🧂 調料卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>黑胡椒粉 🔒</td><td>過火2；<span class="tag r">辣炒20</span></td><td><span class="rec">⭐⭐ 辛辣翻倍！</span></td></tr>
-    <tr><td>花粉蛋露 🔒</td><td><span class="tag b">守護P5</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>冰晶奶昔 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力2</span></td><td><span class="rec">⭐</span></td></tr>
-  </table></div>
-
-  <h3>🔧 工具卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td>木柄勺</td><td><span class="tag g">提鮮6</span><span class="tag g">中和2</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>戰廚手套</td><td><span class="tag b">守護1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>大廚上衣</td><td><span class="tag b">備防3</span><span class="tag p">派生</span></td><td>⭐⭐</td></tr>
-    <tr><td>倒刺鉗</td><td><span class="tag r">壓力10</span></td><td><span class="bad">✗</span></td></tr>
-  </table></div>
-
-  <h3>🔧 工具卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>大廚帽 🔒</td><td><span class="tag b">守護1</span><span class="tag b">備防5</span></td><td><span class="rec">⭐ 最強防禦工具</span></td></tr>
-    <tr><td>卡布奇諾 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力1</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>冰鎮飲料 🔒</td><td><span class="tag b">冥想5</span><span class="tag y">一次性</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>保溫罩 🔒</td><td><strong>慢燉</strong>；觸發蓄力</td><td><span style="color:var(--orange)">⚠️ 慢燉延長時間</span></td></tr>
-  </table></div>
-
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:9px 12px;margin:8px 0;font-size:.8em;color:var(--sub)">
-    解鎖進度 <strong style="color:var(--blue2)">26/63</strong>　食材 15/36　調料 7/15　工具 4/12
+  <div class="alert a-info" style="font-size:.78em">
+    <strong>欄位說明：</strong>精 = 精力消耗　美 = 美味值　烹 = 烹飪時間<br>
+    <span style="color:var(--gold)">⭐⭐</span> 強烈推薦　<span style="color:#a38a2a">⭐</span> 推薦　<span style="color:var(--dim)">一般</span> 情況依賴　<span style="color:var(--red)">❌</span> 不推薦　🔒 尚未解鎖
   </div>
+
+  <h3>🥩 食材卡（36 張）</h3>
+  <div class="tw"><table>
+    <tr><th>卡牌</th><th>效果</th><th class="num">精</th><th class="num">美</th><th class="num">烹</th><th>推薦</th></tr>
+    <tr><td><strong>龍紋牛肋</strong></td><td><span class="tag r">辛辣30</span><span class="tag p">沉重</span></td><td class="num">2</td><td class="num">52</td><td class="num">2</td><td><span class="rec2">⭐⭐ 核心主力</span></td></tr>
+    <tr><td>煙燻培根</td><td><span class="tag p">沉重1</span></td><td class="num">2</td><td class="num">22</td><td class="num">1</td><td><span class="rec">⭐ 沉重墊底防攪亂</span></td></tr>
+    <tr><td>番茄炒蛋</td><td><span class="tag b">守護1</span></td><td class="num">2</td><td class="num">27</td><td class="num">1</td><td><span class="rec">⭐ 高美味+防禦</span></td></tr>
+    <tr><td>咕嚕煎蛋</td><td><span class="tag o">蓄力2</span></td><td class="num">2</td><td class="num">14</td><td class="num">1</td><td><span class="rec">⭐ 精力循環核心</span></td></tr>
+    <tr><td>全麥吐司</td><td><span class="tag g">輕鬆1</span></td><td class="num">1</td><td class="num">11</td><td class="num">0</td><td><span class="rec">⭐ 0烹飪+降煩躁</span></td></tr>
+    <tr><td>日式壽司</td><td><span class="tag y">飽腹3</span><span class="tag y">一次性</span></td><td class="num">2</td><td class="num">54</td><td class="num">0</td><td><span class="rec2">⭐⭐ 高美味+0烹+飽腹</span></td></tr>
+    <tr><td>椒鹽雞翅</td><td><span class="tag r">辛辣8</span></td><td class="num">1</td><td class="num">12</td><td class="num">2</td><td><span class="rec1">⭐ 肉類需求時補位</span></td></tr>
+    <tr><td>月光貝肉</td><td><span class="tag g">分發1</span></td><td class="num">2</td><td class="num">15</td><td class="num">1</td><td><span class="dim">一般 多台時才有效</span></td></tr>
+    <tr><td>琉光魚片</td><td><span class="tag g">疊放1</span></td><td class="num">1</td><td class="num">12</td><td class="num">1</td><td><span class="dim">一般 疊放輔助</span></td></tr>
+    <tr><td>巨葉捲心</td><td>保留；一次性；留手觸發強效12</td><td class="num">2</td><td class="num">12</td><td class="num">2</td><td><span class="dim">一般 保留有用但烹飪慢</span></td></tr>
+    <tr><td>清蒸南瓜</td><td><span class="tag y">一次性</span></td><td class="num">0</td><td class="num">12</td><td class="num">0</td><td><span class="dim">一般 免費快速但美味低</span></td></tr>
+    <tr><td>法棍</td><td><span class="tag o">點綴2</span></td><td class="num">0</td><td class="num">12</td><td class="num">0</td><td><span class="dim">一般 免費+需先有食材</span></td></tr>
+    <tr><td>奶香蛋捲</td><td><span class="tag y">虛無</span>；含材觸發取悅3</td><td class="num">2</td><td class="num">56</td><td class="num">1</td><td><span class="dim">一般 虛無有風險</span></td></tr>
+    <tr><td>紅酒牛排</td><td><span class="tag b">守護3</span><span class="tag y">虛無</span></td><td class="num">1</td><td class="num">26</td><td class="num">2</td><td><span class="bad">❌ 虛無危險</span></td></tr>
+    <tr><td>咖哩飯糰</td><td><span class="tag r">壓力5</span></td><td class="num">0</td><td class="num">38</td><td class="num">1</td><td><span class="bad">❌ 壓力傷自己</span></td></tr>
+    <!-- 以下未解鎖 -->
+    <tr class="lock"><td>田園蘇粒 🔒</td><td><span class="tag o">點綴2</span><span class="tag g">輕鬆1</span></td><td class="num">1</td><td class="num">20</td><td class="num">1</td><td><span class="rec">⭐ 低精力+輕鬆</span></td></tr>
+    <tr class="lock"><td>海鮮焗飯 🔒</td><td><span class="tag g">疊放1</span>；純味強效9</td><td class="num">1</td><td class="num">26</td><td class="num">2</td><td><span class="rec">⭐ 低精力+純味觸發</span></td></tr>
+    <tr class="lock"><td>潮汐海膽 🔒</td><td><span class="tag g">分發1</span></td><td class="num">1</td><td class="num">20</td><td class="num">1</td><td><span class="rec">⭐ 比月光貝肉省精力</span></td></tr>
+    <tr class="lock"><td>九轉大腸 🔒</td><td><span class="tag r">辛辣60</span></td><td class="num">1</td><td class="num">60</td><td class="num">2</td><td><span class="rec2">⭐⭐ 高辛辣低精力</span></td></tr>
+    <tr class="lock"><td>法式鵝肝 🔒</td><td>保留；熟成觸發取悅3</td><td class="num">2</td><td class="num">198</td><td class="num">0</td><td><span class="rec2">⭐⭐ 最高美味+0烹飪+保留</span></td></tr>
+    <tr class="lock"><td>清炒時蔬 🔒</td><td>主料觸發守護5</td><td class="num">2</td><td class="num">138</td><td class="num">1</td><td><span class="rec">⭐ 高美味+條件守護</span></td></tr>
+    <tr class="lock"><td>綜合野蔬 🔒</td><td><span class="tag b">備防5</span>；多味觸發派生</td><td class="num">1</td><td class="num">98</td><td class="num">1</td><td><span class="rec2">⭐⭐ 低精力+高美味+備防+派生</span></td></tr>
+    <tr class="lock"><td>帝王蟹 🔒</td><td><span class="tag r">辛辣68</span><span class="tag p">沉重</span></td><td class="num">2</td><td class="num">40</td><td class="num">1</td><td><span class="rec2">⭐⭐ 高辛辣+沉重+較快</span></td></tr>
+    <tr class="lock"><td>極地鱈塊 🔒</td><td>熟成觸發蓄力1</td><td class="num">1</td><td class="num">52</td><td class="num">0</td><td><span class="rec2">⭐⭐ 精1+0烹飪+高美味</span></td></tr>
+    <tr class="lock"><td>義大利麵 🔒</td><td><span class="tag g">分發1</span></td><td class="num">3</td><td class="num">50</td><td class="num">1</td><td><span class="dim">一般 精力3偏貴</span></td></tr>
+    <tr class="lock"><td>奶油玉米 🔒</td><td><span class="tag o">點綴2</span>；純味觸發鎮靜3</td><td class="num">1</td><td class="num">49</td><td class="num">2</td><td><span class="rec">⭐ 條件鎮靜+中等美味</span></td></tr>
+    <tr class="lock"><td>奶香布丁 🔒</td><td>含材觸發蓄力1</td><td class="num">0</td><td class="num">29</td><td class="num">2</td><td><span class="dim">一般 免費但烹飪慢</span></td></tr>
+    <tr class="lock"><td>炙烤火腿 🔒</td><td><span class="tag r" style="font-weight:900">辛辣102</span></td><td class="num">2</td><td class="num">128</td><td class="num">2</td><td><span class="rec2">⭐⭐ 最高辛辣，終局核心</span></td></tr>
+    <tr class="lock"><td>巨無霸堡 🔒</td><td><span class="tag g">分發1</span>；頂層強效52</td><td class="num">3</td><td class="num">76</td><td class="num">1</td><td><span class="rec">⭐ 條件強效52，精3代價</span></td></tr>
+    <tr class="lock"><td>天山雪蓮 🔒</td><td><span class="tag p">沉重</span></td><td class="num">0</td><td class="num">71</td><td class="num">1</td><td><span class="rec2">⭐⭐ 免費+沉重+高美味</span></td></tr>
+    <tr class="lock"><td>群英薈翠 🔒</td><td>含材觸發派生</td><td class="num">1</td><td class="num">150</td><td class="num">2</td><td><span class="rec">⭐ 高美味+條件派生</span></td></tr>
+    <tr class="lock"><td>冰紋蝦仁 🔒</td><td><span class="tag b">冥想1</span>；主料觸發提神1</td><td class="num">1</td><td class="num">103</td><td class="num">2</td><td><span class="rec2">⭐⭐ 高美味+回理智+精力</span></td></tr>
+    <tr class="lock"><td>佛跳牆 🔒</td><td><span class="tag g" style="font-weight:900">分發2</span><span class="tag p">沉重</span></td><td class="num">3</td><td class="num">78</td><td class="num">1</td><td><span class="rec">⭐ 分發2極強，精3代價</span></td></tr>
+    <tr class="lock"><td>香腸披薩 🔒</td><td><span class="tag b">守護1</span>；純味觸發備防1</td><td class="num">3</td><td class="num">78</td><td class="num">1</td><td><span class="dim">一般 精力3偏貴</span></td></tr>
+    <tr class="lock"><td>黃金炒飯 🔒</td><td><span class="tag y">飽腹3</span>；頂層觸發輕鬆2</td><td class="num">2</td><td class="num">167</td><td class="num">0</td><td><span class="rec2">⭐⭐ 高美味+0烹+飽腹+輕鬆</span></td></tr>
+    <tr class="lock"><td>月光乳酪 🔒</td><td><span class="tag g">輕鬆1</span>；多味觸發蓄力2</td><td class="num">0</td><td class="num">48</td><td class="num">3</td><td><span class="dim">一般 烹飪3最慢，拖累整台</span></td></tr>
+  </table></div>
+
+  <h3>🧂 調料卡（15 張）</h3>
+  <div class="tw"><table>
+    <tr><th>卡牌</th><th>效果</th><th class="num">精</th><th class="num">美</th><th>推薦</th></tr>
+    <tr><td><strong>辣椒油</strong></td><td><span class="tag r">辛辣45</span></td><td class="num">1</td><td class="num">17</td><td><span class="rec2">⭐⭐ 辛辣路線核心必帶</span></td></tr>
+    <tr><td>食鹽</td><td><span class="tag b">守護1</span><span class="tag b">保留</span></td><td class="num">1</td><td class="num">1</td><td><span class="rec2">⭐⭐ 保留每輪都能用，防禦核心</span></td></tr>
+    <tr><td>奶油</td><td><span class="tag o">點綴2</span>；含材觸發蓄力1</td><td class="num">0</td><td class="num">20</td><td><span class="rec2">⭐⭐ 免費+含材蓄力，性價比最高</span></td></tr>
+    <tr><td>烏拉肉醬</td><td><span class="tag o">點綴2</span><span class="tag y">一次性</span>；純味觸發守護5</td><td class="num">2</td><td class="num">148</td><td><span class="rec2">⭐⭐ 超高美味+條件守護</span></td></tr>
+    <tr><td>番茄醬</td><td><span class="tag p">鎮靜3</span><span class="tag y">一次性</span>；留手強效12</td><td class="num">1</td><td class="num">9</td><td><span class="rec">⭐ 鎮靜-25%傷害+條件強效</span></td></tr>
+    <tr><td>花生油</td><td><span class="tag o">點綴</span>；含材觸發強效18</td><td class="num">1</td><td class="num">5</td><td><span class="rec">⭐ 含材觸發強效18</span></td></tr>
+    <tr><td>白砂糖</td><td>純味觸發鎮靜3</td><td class="num">1</td><td class="num">3</td><td><span class="dim">一般 效益依賴純味陣型</span></td></tr>
+    <!-- 以下未解鎖 -->
+    <tr class="lock"><td>秘製滷汁 🔒</td><td>預熱1；多味觸發冥想3</td><td class="num">1</td><td class="num">38</td><td><span class="rec">⭐ 高美味+多味觸發回理智</span></td></tr>
+    <tr class="lock"><td>柑橘皮 🔒</td><td><span class="tag o">點綴2</span><span class="tag b">備防5</span>；熟成強效48</td><td class="num">1</td><td class="num">50</td><td><span class="rec2">⭐⭐ 備防+條件超大強效</span></td></tr>
+    <tr class="lock"><td>黑胡椒粉 🔒</td><td>過火2；<span class="tag r" style="font-weight:900">辣炒20</span></td><td class="num">2</td><td class="num">22</td><td><span class="rec2">⭐⭐ 辛辣翻倍，終局核心（注意過火）</span></td></tr>
+    <tr class="lock"><td>風味果醬 🔒</td><td><span class="tag r">壓力10</span>；中和2</td><td class="num">0</td><td class="num">18</td><td><span class="bad">❌ 壓力10傷自己</span></td></tr>
+    <tr class="lock"><td>晨露糖漿 🔒</td><td><span class="tag o">點綴2</span><span class="tag g">輕鬆5</span></td><td class="num">1</td><td class="num">134</td><td><span class="rec2">⭐⭐ 高美味+大量輕鬆</span></td></tr>
+    <tr class="lock"><td>清爽薄荷 🔒</td><td><span class="tag o">點綴2</span>；多味觸發鎮靜3</td><td class="num">1</td><td class="num">157</td><td><span class="rec2">⭐⭐ 最高美味+多味鎮靜</span></td></tr>
+    <tr class="lock"><td>花粉蛋露 🔒</td><td><span class="tag o">點綴2</span><span class="tag b">守護5</span>；純味觸發取悅3</td><td class="num">1</td><td class="num">148</td><td><span class="rec2">⭐⭐ 高美味+守護+取悅，全能</span></td></tr>
+    <tr class="lock"><td>冰晶奶昔 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力2</span></td><td class="num">1</td><td class="num">138</td><td><span class="rec2">⭐⭐ 高美味+備防+蓄力，全能</span></td></tr>
+  </table></div>
+
+  <h3>🔧 工具卡（12 張）</h3>
+  <div class="tw"><table>
+    <tr><th>卡牌</th><th>效果</th><th class="num">精</th><th>推薦</th></tr>
+    <tr><td><strong>大廚上衣</strong></td><td><span class="tag b">備防3</span><span class="tag p">派生</span></td><td class="num">0</td><td><span class="rec2">⭐⭐ 免費+備防+每輪補牌，核心</span></td></tr>
+    <tr><td>戰廚手套</td><td><span class="tag b">守護1</span></td><td class="num">1</td><td><span class="rec">⭐ 基礎防禦，穩定</span></td></tr>
+    <tr><td>木柄勺</td><td><span class="tag g">提鮮6</span><span class="tag g">中和2</span></td><td class="num">1</td><td><span class="rec">⭐ 提升食材美味+中和放大</span></td></tr>
+    <tr><td>倒刺鉗</td><td><span class="tag r">壓力10</span>；蓄力1；純味觸發提鮮6</td><td class="num">?</td><td><span class="bad">❌ 壓力10傷自己</span></td></tr>
+    <!-- 以下未解鎖 -->
+    <tr class="lock"><td>鐵鏟 🔒</td><td><span class="tag r">辣炒8</span></td><td class="num">1</td><td><span class="rec">⭐ 辛辣路線輔助</span></td></tr>
+    <tr class="lock"><td>大廚帽 🔒</td><td><span class="tag b">守護1</span><span class="tag b">備防5</span></td><td class="num">1</td><td><span class="rec2">⭐⭐ 雙重防禦，防禦路線必備</span></td></tr>
+    <tr class="lock"><td>收汁刷 🔒</td><td>過火2；調味12</td><td class="num">1</td><td><span class="dim">一般 過火有時限風險</span></td></tr>
+    <tr class="lock"><td>保溫罩 🔒</td><td><strong style="color:var(--orange)">慢燉</strong>；熟成觸發蓄力1</td><td class="num">1</td><td><span style="color:var(--orange)">特殊 配深油炸鍋快炒使用</span></td></tr>
+    <tr class="lock"><td>冰鎮飲料 🔒</td><td><span class="tag b">冥想5</span><span class="tag y">一次性</span></td><td class="num">1</td><td><span class="rec">⭐ 緊急大量回理智</span></td></tr>
+    <tr class="lock"><td>星輝調匙 🔒</td><td>中和12<span class="tag y">虛無</span></td><td class="num">2</td><td><span class="rec">⭐ 中和極強（×種類數）<br><span style="color:var(--red);font-size:.9em">⚠️ 抽到必須當回合打出！</span></span></td></tr>
+    <tr class="lock"><td>深油炸鍋 🔒</td><td><strong style="color:var(--green)">快炒</strong><span class="tag b">備防2</span></td><td class="num">2</td><td><span class="rec">⭐ 快炒降烹飪時間</span></td></tr>
+    <tr class="lock"><td>卡布奇諾 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力1</span></td><td class="num">1</td><td><span class="rec2">⭐⭐ 防禦+精力蓄積，全能</span></td></tr>
+  </table></div>
 
 </div>
 </details>
@@ -364,10 +393,10 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="tw"><table>
     <tr><th>食材卡 10 張</th><th>調料卡 3 張</th><th>工具卡 3 張</th></tr>
     <tr><td>炙烤火腿 🔒</td><td>辣椒油 ✅</td><td>木柄勺 ✅</td></tr>
-    <tr><td>九味大醺 🔒</td><td>黑胡椒粉 🔒</td><td>大廚帽 🔒</td></tr>
+    <tr><td>九轉大腸 🔒</td><td>黑胡椒粉 🔒</td><td>大廚帽 🔒</td></tr>
     <tr><td>龍紋牛肋 ✅</td><td>食鹽 ✅</td><td>卡布奇諾 🔒</td></tr>
     <tr><td>佛跳牆 🔒</td><td></td><td></td></tr>
-    <tr><td>天山雪運 🔒</td><td></td><td></td></tr>
+    <tr><td>天山雪蓮 🔒</td><td></td><td></td></tr>
     <tr><td>咕嚕煎蛋 ✅</td><td></td><td></td></tr>
     <tr><td>日式壽司 ✅</td><td></td><td></td></tr>
     <tr><td>黃金炒飯 🔒</td><td></td><td></td></tr>
@@ -379,7 +408,7 @@ footer a{color:var(--blue);text-decoration:none}
     <div class="parts">
       <span class="part">炙烤火腿<br><small style="color:var(--sub)">辛辣102 → 翻倍204</small></span>
       <span class="op">＋</span>
-      <span class="part">九味大醺<br><small style="color:var(--sub)">辛辣60 → 翻倍120</small></span>
+      <span class="part">九轉大腸<br><small style="color:var(--sub)">辛辣60 → 翻倍120</small></span>
       <span class="op">＋</span>
       <span class="part">辣椒油<br><small style="color:var(--sub)">辛辣 45</small></span>
     </div>
@@ -401,7 +430,7 @@ footer a{color:var(--blue);text-decoration:none}
     👥 <strong>客人順序固定：</strong>打輸後重試可預判危險時機
   </div>
 
-  <h3>顧客 Buff</h3>
+  <h3>顧客 Buff 說明</h3>
   <div class="tw"><table>
     <tr><th>Buff</th><th>應對</th></tr>
     <tr><td>僅吃最上方 X 層食材</td><td>高美味/辛辣卡放最後（最上層）</td></tr>
@@ -409,13 +438,108 @@ footer a{color:var(--blue);text-decoration:none}
     <tr><td>只接受不超過 X 層的料理</td><td>控制疊放數量不超過 x 計數</td></tr>
     <tr><td>每回合獲得 X 點饑餓值</td><td>饑餓自動回升！用辛辣秒殺</td></tr>
     <tr><td>場上有其他顧客饑餓扣除 -50%</td><td>先清掉別的顧客</td></tr>
-    <tr><td>每次進食後獲得 1 點煩躁</td><td>一次大量美味值清場</td></tr>
+    <tr><td>每次進食後獲得 X 點煩躁</td><td>一次大量美味值清場，避免多次上菜</td></tr>
   </table></div>
+
+  <h3>顧客屬性 × 對應卡牌速查</h3>
+  <div class="resp-list">
+
+    <div class="resp-card" style="border-left:3px solid var(--red)">
+      <div class="resp-head" style="color:var(--red)">🔴 攪亂意圖 — 打亂料理台，底層卡移位</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">煙燻培根（沉重墊底）、天山雪蓮🔒（免費沉重+71美味）、龍紋牛肋（沉重+辛辣30）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">食鹽（保留，每輪都有守護）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">大廚上衣（備防3+派生）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--orange)">
+      <div class="resp-head" style="color:var(--orange)">🟠 抱怨意圖（高煩躁）— 煩躁值高時每次抱怨大量扣理智</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">全麥吐司（輕鬆1）、田園蘇粒🔒（輕鬆1）、日式壽司（飽腹3，暫停增長）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">番茄醬（鎮靜-25%）、晨露糖漿🔒（輕鬆5）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">大廚帽🔒（守護+備防）、卡布奇諾🔒（備防5+蓄力）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--gold)">
+      <div class="resp-head" style="color:var(--gold)">🟡 磨牙意圖 — 其他顧客饑餓值增加，連帶變難</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">辛辣組合快速清場：龍紋牛肋、椒鹽雞翅、日式壽司（高美味速清）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">辣椒油（辛辣45秒殺）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">大廚上衣（派生補牌速戰）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--red)">
+      <div class="resp-head" style="color:var(--red)">🔴 每回合饑餓回升 — 饑餓源源不絕，普通上菜不夠</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">龍紋牛肋（辛辣30）、九轉大腸🔒（辛辣60）、炙烤火腿🔒（辛辣102，秒殺一切）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">辣椒油（辛辣45）、黑胡椒粉🔒（辣炒20翻倍）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">鐵鏟🔒（辣炒8額外加成）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--blue)">
+      <div class="resp-head" style="color:var(--blue2)">🔵 只吃頂層 X 層 — 低層美味全部浪費</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">日式壽司（美味54放頂層）、法式鵝肝🔒（美味198）、黃金炒飯🔒（美味167）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">烏拉肉醬（美味148）、清爽薄荷🔒（美味157）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">木柄勺（提鮮隨機提升某食材美味）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--purple)">
+      <div class="resp-head" style="color:var(--purple)">🟣 只接受肉類食材 — 料理必須含紅色種類</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">龍紋牛肋（肉類）、椒鹽雞翅（肉類）、炙烤火腿🔒（肉類）、佛跳牆🔒（含肉類）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">辣椒油、烏拉肉醬（任意搭配）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">任意</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--blue3)">
+      <div class="resp-head" style="color:var(--blue2)">🔵 不超過 X 層食材 — 食材數量限制</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">少放多高美味：法式鵝肝🔒（198）、黃金炒飯🔒（167）、日式壽司（54）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">高美味補足：烏拉肉醬（148）、清爽薄荷🔒（157）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">木柄勺（中和×種類數補美味）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--orange)">
+      <div class="resp-head" style="color:var(--orange)">🟠 進食後增加煩躁 — 多次上菜反而讓顧客越來越煩</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">食材</span><span class="resp-val">日式壽司（飽腹3暫停增長）先穩定，再一次性大量美味清場</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">番茄醬（鎮靜-25%）、晨露糖漿🔒（輕鬆5）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">冰鎮飲料🔒（緊急冥想5救理智）</span></div>
+      </div>
+    </div>
+
+    <div class="resp-card" style="border-left:3px solid var(--dim)">
+      <div class="resp-head" style="color:var(--sub)">⚫ 有伴饑餓扣半 — 場上有其他顧客時饑餓扣除只剩 50%</div>
+      <div class="resp-rows">
+        <div class="resp-row"><span class="resp-lbl">策略</span><span class="resp-val">先辛辣秒殺清掉其他顧客，再集中火力（辛辣秒殺不受折扣影響！）</span></div>
+        <div class="resp-row"><span class="resp-lbl">調料</span><span class="resp-val">辣椒油（辛辣直接讓饑餓歸0，不經扣除計算）</span></div>
+        <div class="resp-row"><span class="resp-lbl">工具</span><span class="resp-val">大廚上衣（備防撐住等時機）</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="spice-note">
+    <h4>🔮 星輝調匙🔒 使用注意</h4>
+    <div style="font-size:.8em;color:var(--sub);line-height:1.8">
+      中和12 效果 = 美味 +12 × 當前料理台食材種類數（4種類→+48；6種類→+72）<br>
+      <span style="color:var(--red);font-weight:700">⚠️ 虛無：回合結束若還在手牌即本局銷毀 → 抽到必須當回合打出！</span><br>
+      不適合純辛辣陣型（只有1-2種類），多種類食材時效益最大。
+    </div>
+  </div>
 
   <h3>顧客優先順序</h3>
   <div class="plist">
-    <div class="pi"><div class="pn p1">1</div><div><div class="pt">攪亂意圖</div><div class="pd">打亂場上所有食材 → 立刻上菜 → 上不了：放沉重卡墊底</div></div></div>
-    <div class="pi"><div class="pn p2">2</div><div><div class="pt">磨牙意圖</div><div class="pd">使其他顧客饑餓增加 → 盡快清掉</div></div></div>
+    <div class="pi"><div class="pn p1">1</div><div><div class="pt">攪亂意圖</div><div class="pd">打亂場上所有食材 → 先放沉重卡墊底 → 趕快完成一道菜上給他</div></div></div>
+    <div class="pi"><div class="pn p2">2</div><div><div class="pt">磨牙意圖</div><div class="pd">使其他顧客饑餓增加 → 盡快清掉，避免連鎖</div></div></div>
     <div class="pi"><div class="pn p3">3</div><div><div class="pt">抱怨意圖＋高煩躁</div><div class="pd">立刻上菜 → 上不了：疊護盾（烏拉肉醬 / 食鹽 / 戰廚手套）</div></div></div>
     <div class="pi"><div class="pn p4">4</div><div><div class="pt">低饑餓值顧客</div><div class="pd">一道料理即可清掉 → 快速騰出料理台</div></div></div>
     <div class="pi"><div class="pn p5">5</div><div><div class="pt">其他正常顧客</div><div class="pd">辛辣組合依序解決</div></div></div>
@@ -435,12 +559,13 @@ footer a{color:var(--blue);text-decoration:none}
   <div class="mistakes">
     <div class="mrow"><div class="mbad">精力全押同一道菜</div><div class="mgood">留精力開第二台</div></div>
     <div class="mrow"><div class="mbad">調料放在空台</div><div class="mgood">先有食材才能放</div></div>
-    <div class="mrow"><div class="mbad">先服務最餓的顧客</div><div class="mgood">先服務最煩躁的</div></div>
+    <div class="mrow"><div class="mbad">先服務最餓的顧客</div><div class="mgood">先服務最煩躁/最危險的</div></div>
     <div class="mrow"><div class="mbad">料理台全塞滿</div><div class="mgood">留至少一個空位</div></div>
     <div class="mrow"><div class="mbad">料理快好了才加道具</div><div class="mgood">還有 2 回合時就放</div></div>
-    <div class="mrow"><div class="mbad">每次打法都一樣</div><div class="mgood">客人固定→重試時調整</div></div>
-    <div class="mrow"><div class="mbad">帶虛無 / 壓力牌</div><div class="mgood">不帶紅酒牛排、咖哩飯糰</div></div>
+    <div class="mrow"><div class="mbad">每次打法都一樣</div><div class="mgood">客人固定→重試時針對調整</div></div>
+    <div class="mrow"><div class="mbad">帶虛無 / 壓力牌</div><div class="mgood">不帶紅酒牛排、咖哩飯糰、倒刺鉗</div></div>
     <div class="mrow"><div class="mbad">詛咒卡直接打出</div><div class="mgood">拿著不動，讓虛無銷毀</div></div>
+    <div class="mrow"><div class="mbad">抽到星輝調匙放著不打</div><div class="mgood">虛無！當回合必須打出</div></div>
   </div>
 
 </div>
@@ -486,7 +611,6 @@ footer a{color:var(--blue);text-decoration:none}
 <footer>© 2026 dwm331 &nbsp;·&nbsp; <a href="./index.html">← 返回遊戲首頁</a></footer>
 
 <script>
-// Section nav active highlight on scroll
 const sections = document.querySelectorAll('details.section');
 const navLinks = document.querySelectorAll('.secnav a');
 const obs = new IntersectionObserver(entries=>{
