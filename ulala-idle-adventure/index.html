@@ -3,501 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>烏拉餐廳 攻略 — Game Guides</title>
-<meta name="description" content="烏拉餐廳 Ulala: Idle Adventure 新手攻略、圖鑑、牌組規劃">
+<title>Ulala: Idle Adventure — Game Guides</title>
+<meta name="description" content="Ulala: Idle Adventure 攻略站">
 <style>
 :root{
-  --bg:#0a0f1a;--bg2:#111827;--bg3:#1a2535;--bg4:#1e293b;
+  --bg:#0a0f1a;--bg2:#111827;--bg3:#1e293b;
   --text:#e2e8f0;--sub:#94a3b8;--dim:#64748b;
   --blue:#0ea5e9;--blue2:#38bdf8;--blue3:#0284c7;--blue4:#0c4a6e;
   --border:#1e293b;--shadow:0 4px 16px rgba(0,0,0,.5);
-  --red:#f87171;--green:#4ade80;--gold:#fbbf24;--orange:#fb923c;--purple:#c084fc;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Segoe UI',sans-serif;font-size:15px;line-height:1.7}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Segoe UI',sans-serif;min-height:100vh}
 
-/* ── Top bar ── */
-.topbar{
-  background:var(--bg2);border-bottom:1px solid var(--border);
-  padding:10px 16px;display:flex;align-items:center;gap:10px;
-  position:sticky;top:0;z-index:100;
-}
-.topbar a{color:var(--blue);text-decoration:none;font-size:.85em;white-space:nowrap;font-weight:600}
-.topbar h2{flex:1;font-size:.9em;font-weight:700;color:var(--text);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.topbar a{color:var(--blue);text-decoration:none;font-size:.85em;font-weight:600}
+.topbar h2{flex:1;font-size:.9em;font-weight:700;color:var(--sub);text-align:center}
 
-/* ── Section nav (anchor links) ── */
-.secnav{
-  background:var(--bg2);border-bottom:1px solid var(--border);
-  padding:8px 12px;display:flex;gap:6px;overflow-x:auto;
-  -webkit-overflow-scrolling:touch;scrollbar-width:none;
-}
-.secnav::-webkit-scrollbar{display:none}
-.secnav a{
-  flex-shrink:0;padding:5px 12px;border-radius:20px;
-  background:var(--bg3);color:var(--sub);text-decoration:none;
-  font-size:.78em;font-weight:600;white-space:nowrap;
-  border:1px solid var(--border);transition:.15s;
-}
-.secnav a:hover,.secnav a.active{background:var(--blue4);color:var(--blue2);border-color:var(--blue3)}
-
-/* ── Hero ── */
 .hero{
-  background:linear-gradient(135deg,#0c1829 0%,#0c3356 50%,#0c1829 100%);
-  padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--border);
+  background:linear-gradient(160deg,#061020 0%,#0c2d50 45%,#061020 100%);
+  padding:40px 20px 32px;text-align:center;border-bottom:1px solid var(--border);
 }
-.hero h1{font-size:1.5em;font-weight:900;letter-spacing:2px;color:var(--blue2)}
-.hero p{color:var(--sub);font-size:.84em;margin-top:5px}
-.hero .tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
-.htag{background:var(--bg4);color:var(--blue);font-size:.7em;padding:3px 10px;border-radius:12px;border:1px solid var(--blue4)}
+.hero .game-icon{font-size:3.5em;margin-bottom:12px}
+.hero h1{font-size:1.6em;font-weight:900;color:var(--blue2);letter-spacing:2px}
+.hero p{color:var(--sub);font-size:.85em;margin-top:6px}
+.hero .tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.htag{background:var(--bg3);color:var(--blue);font-size:.72em;padding:3px 10px;border-radius:12px;border:1px solid var(--blue4)}
 
-/* ── Quick tip ── */
-.quicktip{
-  margin:14px 14px 0;padding:10px 14px;border-radius:8px;
-  background:var(--bg4);border-left:3px solid var(--blue);font-size:.85em;
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+
+.section-label{font-size:.72em;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin:0 0 12px}
+
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:32px}
+
+.guide-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;text-decoration:none;color:var(--text);
+  box-shadow:var(--shadow);transition:.18s;display:block;
 }
-.quicktip strong{color:var(--blue2)}
-
-/* ── Main ── */
-main{max-width:720px;margin:0 auto;padding:0 0 48px}
-
-/* ── Section ── */
-.section{margin-top:2px}
-details.section>summary{
-  list-style:none;cursor:pointer;
-  padding:13px 16px;display:flex;align-items:center;gap:8px;
-  background:var(--bg2);border-top:1px solid var(--border);
-  font-weight:700;font-size:.92em;user-select:none;
-  position:sticky;top:84px;z-index:10;
+.guide-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 24px rgba(14,165,233,.2)}
+.guide-card:active{transform:scale(.98)}
+.card-cover{
+  height:90px;display:flex;align-items:center;justify-content:center;
+  font-size:2.2em;
+  background:linear-gradient(135deg,#0c2240,#0c4a6e);
 }
-details.section>summary::-webkit-details-marker{display:none}
-details.section>summary .icon{color:var(--blue);font-size:1em}
-details.section>summary .label{flex:1;color:var(--text)}
-details.section>summary .cnt{font-size:.7em;color:var(--dim);font-weight:400}
-details.section>summary .arr{color:var(--dim);font-size:1em;transition:.2s}
-details.section[open]>summary .arr{transform:rotate(90deg)}
-.section-body{padding:14px 14px;background:var(--bg)}
+.card-body{padding:10px 12px 12px;border-top:1px solid var(--border)}
+.card-name{font-weight:700;font-size:.9em}
+.card-desc{font-size:.75em;color:var(--sub);margin-top:3px;line-height:1.4}
+.card-status{display:inline-block;font-size:.65em;padding:2px 7px;border-radius:10px;margin-top:6px;background:var(--blue3);color:#fff}
+.card-status.wip{background:#7a5500}
 
-/* ── H3 ── */
-h3{font-size:.82em;font-weight:700;color:var(--blue);margin:18px 0 8px;letter-spacing:.5px;text-transform:uppercase}
-h3:first-child{margin-top:4px}
+.info-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;font-size:.83em;color:var(--sub);line-height:1.7}
+.info-box strong{color:var(--blue2)}
 
-/* ── Tables ── */
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:.83em}
-th{background:var(--bg4);color:var(--blue2);padding:7px 10px;text-align:left;font-size:.8em;letter-spacing:.5px;white-space:nowrap}
-td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--bg3)}
-
-/* ── Tags ── */
-.tag{display:inline-block;font-size:.68em;padding:1px 6px;border-radius:4px;margin:1px;font-weight:600;white-space:nowrap}
-.r{background:#1e0000;color:var(--red);border:1px solid #5a0000}
-.o{background:#1e0e00;color:var(--orange);border:1px solid #5a2a00}
-.g{background:#001e00;color:var(--green);border:1px solid #005a00}
-.b{background:#001428;color:var(--blue2);border:1px solid var(--blue4)}
-.p{background:#1a0028;color:var(--purple);border:1px solid #4a0080}
-.y{background:#1a1200;color:var(--gold);border:1px solid #5a3a00}
-.rec{color:var(--gold)}
-.bad{color:var(--red);font-weight:700}
-
-/* ── Alert ── */
-.alert{border-radius:8px;padding:10px 13px;margin:8px 0;font-size:.83em;line-height:1.6}
-.a-info{background:#0c1829;border-left:3px solid var(--blue);color:#bae6fd}
-.a-tip{background:#001a00;border-left:3px solid var(--green);color:#bbf7d0}
-.a-warn{background:#1a0e00;border-left:3px solid var(--orange);color:#fed7aa}
-.a-danger{background:#1a0000;border-left:3px solid var(--red);color:#fecaca}
-
-/* ── Layer badge ── */
-.layers{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.83em}
-.lb{background:var(--blue3);color:#fff;font-weight:700;border-radius:4px;padding:2px 8px;font-size:.85em}
-
-/* ── Formula ── */
-.formula{background:var(--bg2);border:1.5px solid var(--blue4);border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:.85em}
-.formula .parts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
-.formula .part{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.85em;color:var(--text)}
-.formula .op{color:var(--blue);font-weight:900;font-size:1.2em}
-.formula .eq{color:var(--blue2);font-weight:700;font-size:1em;margin:8px 0 4px}
-.formula .result{color:var(--red);font-weight:900;font-size:1.05em}
-
-/* ── Priority ── */
-.plist{display:flex;flex-direction:column;gap:5px;margin:8px 0}
-.pi{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border-radius:8px;padding:9px 12px;border:1px solid var(--border)}
-.pn{min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82em;flex-shrink:0}
-.p1{background:#7f0000;color:#fca5a5}.p2{background:#4a0000;color:#fca5a5}
-.p3{background:#7a3800;color:#fed7aa}.p4{background:#14532d;color:#bbf7d0}.p5{background:#1e3a5f;color:#bae6fd}
-.pt{font-weight:700;font-size:.85em;margin-bottom:1px}
-.pd{font-size:.76em;color:var(--sub)}
-
-/* ── Mistakes ── */
-.mistakes{display:flex;flex-direction:column;gap:4px;margin:8px 0}
-.mrow{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.mbad,.mgood{border-radius:6px;padding:7px 9px;font-size:.8em}
-.mbad{background:#1a0000;color:#fca5a5;border:1px solid #5a0000}.mbad::before{content:'✗ '}
-.mgood{background:#001a00;color:#bbf7d0;border:1px solid #005a00}.mgood::before{content:'✓ '}
-
-/* ── Glossary ── */
-.glossary{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}
-@media(min-width:480px){.glossary{grid-template-columns:1fr 1fr 1fr}}
-.gi{background:var(--bg2);border-radius:6px;padding:7px 9px;font-size:.8em;border:1px solid var(--border)}
-.gn{font-weight:700;color:var(--blue2);margin-bottom:2px}
-.gd{color:var(--sub)}
-
-footer{text-align:center;font-size:.72em;color:var(--dim);padding:20px 16px;border-top:1px solid var(--border)}
+footer{text-align:center;font-size:.72em;color:var(--dim);padding:20px 16px;border-top:1px solid var(--border);margin-top:8px}
 footer a{color:var(--blue);text-decoration:none}
-
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <a href="../index.html">← 首頁</a>
-  <h2>🍳 烏拉餐廳 攻略</h2>
+  <h2>Ulala: Idle Adventure</h2>
 </div>
-
-<!-- Section nav: anchor links -->
-<nav class="secnav">
-  <a href="#rules">📋 基礎規則</a>
-  <a href="#catalog">📖 圖鑑</a>
-  <a href="#deck">🎴 牌組</a>
-  <a href="#tactics">⚔️ 戰術</a>
-  <a href="#glossary">📚 名詞</a>
-</nav>
 
 <div class="hero">
-  <h1>🍳 烏拉餐廳</h1>
-  <p>Ulala: Idle Adventure — 新手完整攻略</p>
+  <div class="game-icon">⚔️</div>
+  <h1>Ulala: Idle Adventure</h1>
+  <p>選擇你想查看的攻略</p>
   <div class="tags">
-    <span class="htag">卡牌制</span>
+    <span class="htag">放置RPG</span>
+    <span class="htag">卡牌戰鬥</span>
     <span class="htag">餐廳經營</span>
-    <span class="htag">回合戰鬥</span>
   </div>
-</div>
-
-<div class="quicktip">
-  <strong>核心公式：</strong>煙燻培根（沉重）＋ 龍紋牛肋（辛辣30）＋ 辣椒油（辛辣45）＝ <strong style="color:var(--red)">辛辣 75，秒殺大部分顧客</strong>
 </div>
 
 <main>
+  <div class="section-label">攻略分類</div>
+  <div class="guide-grid">
 
-<!-- ═══ 基礎規則 ═══ -->
-<details class="section" id="rules" open>
-<summary><span class="icon">📋</span><span class="label">一、基礎規則</span><span class="arr">›</span></summary>
-<div class="section-body">
+    <a class="guide-card" href="./restaurant.html">
+      <div class="card-cover">🍳</div>
+      <div class="card-body">
+        <div class="card-name">烏拉餐廳</div>
+        <div class="card-desc">卡牌制餐廳經營戰鬥模式完整攻略</div>
+        <span class="card-status">更新中</span>
+      </div>
+    </a>
 
-  <div class="alert a-info">
-    <strong style="color:var(--green)">勝利：</strong>滿足本輪所有前來光顧的顧客<br>
-    <strong style="color:var(--red)">失敗：</strong>理智值降為 0 或營業回合數超過限制
+    <!-- 未來新增其他模式攻略 -->
+
   </div>
 
-  <h3>牌組上限</h3>
-  <div class="tw"><table>
-    <tr><th>類型</th><th>上限</th><th>備註</th></tr>
-    <tr><td>食材卡</td><td>10 張</td><td>每張不重複</td></tr>
-    <tr><td>調料卡</td><td>3 張</td><td>每張不重複</td></tr>
-    <tr><td>工具卡</td><td>3 張</td><td>每張不重複</td></tr>
-    <tr><td>詛咒卡</td><td>—</td><td>被強制加入，無法選擇</td></tr>
-  </table></div>
-
-  <h3>卡牌四格</h3>
-  <div class="tw"><table>
-    <tr><th>位置</th><th>說明</th></tr>
-    <tr><td>左上 綠色圓圈</td><td><strong>精力消耗</strong></td></tr>
-    <tr><td>右上 彩色圖示</td><td><strong>種類</strong>（部分顧客對種類有要求）</td></tr>
-    <tr><td>左下 大數字</td><td><strong>美味值</strong>（提交後減少顧客饑餓值）</td></tr>
-    <tr><td>右下 菱形數字</td><td><strong>烹飪時間</strong>（熟成所需回合數）</td></tr>
-    <tr><td>圖片中央 ★</td><td><strong>星級</strong>（升星等級，影響美味值）</td></tr>
-  </table></div>
-
-  <div class="alert a-tip">
-    <strong>升星：</strong>美味值大幅提升（煙燻培根 ★1=27 → ★10=2107，約78倍）。優先升核心主力牌。
+  <div class="info-box">
+    <strong>關於本站</strong><br>
+    個人遊戲心得整理，持續更新中。<br>
+    如有錯誤歡迎回報。
   </div>
-
-  <h3>料理 & 烹煮規則</h3>
-  <div class="tw"><table>
-    <tr><td>料理 = 同一台上的<strong>食材＋調料＋工具</strong></td></tr>
-    <tr><td>調料卡<strong>必須先有食材卡</strong>才能放</td></tr>
-    <tr><td>最多 <strong>8 張食材卡</strong>；提交後料理台清空</td></tr>
-    <tr><td><strong>烹飪時間 = 料理台上所有卡的時間最大值</strong></td></tr>
-  </table></div>
-
-  <div class="layers">
-    <strong>層數：</strong>
-    <span class="lb">x1</span><span class="lb">x2</span><span class="lb">x3</span>
-    <span style="color:var(--sub)">料理台下方顯示。最後放的卡 = 最上層</span>
-  </div>
-
-  <div class="alert a-warn">
-    ⚠️ <strong>道具延遲陷阱：</strong>料理快好時加新卡，若新卡烹飪時間較高 → 倒數重設！趁料理還有 2 回合時就加。
-  </div>
-
-  <h3>美味值 vs 辛辣秒殺</h3>
-  <div class="tw"><table>
-    <tr><th>方式</th><th>條件</th></tr>
-    <tr><td>美味值累積</td><td>料理美味值總和 ≥ 顧客饑餓值</td></tr>
-    <tr><td>辛辣秒殺</td><td>辛辣值 &gt; 顧客饑餓值 → 饑餓直接歸 0</td></tr>
-  </table></div>
-
-  <div class="alert a-danger">
-    ☠️ <strong>詛咒卡正確做法：拿著不動，不要打出</strong><br>
-    持著 → 回合結束觸發虛無 → 本局永久銷毀 ✓<br>
-    打出去 → 進棄牌堆 → 下輪還回來 ✗
-  </div>
-
-</div>
-</details>
-
-<!-- ═══ 圖鑑 ═══ -->
-<details class="section" id="catalog">
-<summary><span class="icon">📖</span><span class="label">二、圖鑑</span><span class="cnt">63 張｜已解鎖 26</span><span class="arr">›</span></summary>
-<div class="section-body">
-
-  <h3>🥩 食材卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td><strong>龍紋牛肋</strong></td><td><span class="tag r">辛辣30</span><span class="tag p">沉重</span></td><td><span class="rec">⭐⭐⭐⭐⭐ 核心</span></td></tr>
-    <tr><td>椒鹽雞翅</td><td><span class="tag r">辛辣8</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>煙燻培根</td><td><span class="tag p">沉重</span></td><td><span class="rec">⭐⭐⭐ 墊底</span></td></tr>
-    <tr><td>番茄炒蛋</td><td><span class="tag b">守護1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>咕嚕煎蛋</td><td><span class="tag o">蓄力2</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>全麥吐司</td><td><span class="tag g">輕鬆</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>日式壽司</td><td><span class="tag b">抽牌3</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>月光貝肉</td><td><span class="tag g">分發1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>琥光魚片</td><td><span class="tag g">疊放1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>巨葉捲心</td><td><span class="tag y">一次性</span><span class="tag b">保留觸發</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>清蒸南瓜</td><td><span class="tag y">一次性</span></td><td>⭐⭐</td></tr>
-    <tr><td>法棍</td><td><span class="tag o">點綴2</span></td><td>⭐⭐</td></tr>
-    <tr><td>奶香蛋捲</td><td>觸發效果</td><td>⭐⭐</td></tr>
-    <tr><td>紅酒牛排</td><td><span class="tag r">辛辣3</span><span class="tag y">虛無</span></td><td><span class="bad">✗ 虛無</span></td></tr>
-    <tr><td>咖哩飯糰</td><td><span class="tag r">壓力5</span></td><td><span class="bad">✗ 傷自己</span></td></tr>
-  </table></div>
-
-  <h3>🥩 食材卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>炙烤火腿 🔒</td><td><span class="tag r">辛辣102</span></td><td><span class="rec">⭐⭐ 最強食材</span></td></tr>
-    <tr><td>荷王蟹 🔒</td><td><span class="tag r">辛辣68</span><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>九味大醺 🔒</td><td><span class="tag r">辛辣60</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>佛跳牆 🔒</td><td><span class="tag g">分發2</span><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>天山雪運 🔒</td><td><span class="tag p">沉重</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>黃金炒飯 🔒</td><td>若提交，輕鬆2</td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>巨無霸堡 🔒</td><td><span class="tag g">分發2</span></td><td><span class="rec">⭐</span></td></tr>
-  </table></div>
-
-  <h3>🧂 調料卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td><strong>辣椒油</strong></td><td><span class="tag r">辛辣45</span></td><td><span class="rec">⭐⭐⭐⭐⭐ 必帶</span></td></tr>
-    <tr><td>食鹽</td><td><span class="tag b">守護1</span><span class="tag b">保留</span></td><td><span class="rec">⭐⭐⭐⭐</span></td></tr>
-    <tr><td>烏拉肉醬</td><td><span class="tag o">點綴</span><span class="tag b">守護P5</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐⭐</span></td></tr>
-    <tr><td>番茄醬</td><td><span class="tag p">鎮靜3</span><span class="tag y">一次性</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>白砂糖</td><td>條件鎮靜</td><td>⭐⭐</td></tr>
-    <tr><td>花生油</td><td><span class="tag o">點綴</span><span class="tag g">強效18</span></td><td>⭐⭐</td></tr>
-    <tr><td>奶油</td><td><span class="tag o">點綴</span><span class="tag o">蓄力</span></td><td>⭐⭐</td></tr>
-  </table></div>
-
-  <h3>🧂 調料卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>黑胡椒粉 🔒</td><td>過火2；<span class="tag r">辣炒20</span></td><td><span class="rec">⭐⭐ 辛辣翻倍！</span></td></tr>
-    <tr><td>花粉蛋露 🔒</td><td><span class="tag b">守護P5</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>冰晶奶昔 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力2</span></td><td><span class="rec">⭐</span></td></tr>
-  </table></div>
-
-  <h3>🔧 工具卡 — 已解鎖</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>推薦</th></tr>
-    <tr><td>木柄勺</td><td><span class="tag g">提鮮6</span><span class="tag g">中和2</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>戰廚手套</td><td><span class="tag b">守護1</span></td><td><span class="rec">⭐⭐⭐</span></td></tr>
-    <tr><td>大廚上衣</td><td><span class="tag b">備防3</span><span class="tag p">派生</span></td><td>⭐⭐</td></tr>
-    <tr><td>倒刺鉗</td><td><span class="tag r">壓力10</span></td><td><span class="bad">✗</span></td></tr>
-  </table></div>
-
-  <h3>🔧 工具卡 — 未解鎖亮點</h3>
-  <div class="tw"><table>
-    <tr><th>卡牌</th><th>效果</th><th>亮點</th></tr>
-    <tr><td>大廚帽 🔒</td><td><span class="tag b">守護1</span><span class="tag b">備防5</span></td><td><span class="rec">⭐ 最強防禦工具</span></td></tr>
-    <tr><td>卡布奇諾 🔒</td><td><span class="tag b">備防5</span><span class="tag o">蓄力1</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>冰鎮飲料 🔒</td><td><span class="tag b">冥想5</span><span class="tag y">一次性</span></td><td><span class="rec">⭐</span></td></tr>
-    <tr><td>保溫罩 🔒</td><td><strong>慢燉</strong>；觸發蓄力</td><td><span style="color:var(--orange)">⚠️ 慢燉延長時間</span></td></tr>
-  </table></div>
-
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:9px 12px;margin:8px 0;font-size:.8em;color:var(--sub)">
-    解鎖進度 <strong style="color:var(--blue2)">26/63</strong>　食材 15/36　調料 7/15　工具 4/12
-  </div>
-
-</div>
-</details>
-
-<!-- ═══ 牌組 ═══ -->
-<details class="section" id="deck">
-<summary><span class="icon">🎴</span><span class="label">三、牌組規劃</span><span class="arr">›</span></summary>
-<div class="section-body">
-
-  <h3>現在推薦（已解鎖）</h3>
-  <div class="tw"><table>
-    <tr><th>食材卡 10 張</th><th>調料卡 3 張</th><th>工具卡 3 張</th></tr>
-    <tr><td>龍紋牛肋</td><td>辣椒油</td><td>木柄勺</td></tr>
-    <tr><td>椒鹽雞翅</td><td>食鹽</td><td>戰廚手套</td></tr>
-    <tr><td>煙燻培根</td><td>烏拉肉醬</td><td>大廚上衣</td></tr>
-    <tr><td>番茄炒蛋</td><td></td><td></td></tr>
-    <tr><td>咕嚕煎蛋</td><td></td><td></td></tr>
-    <tr><td>全麥吐司</td><td></td><td></td></tr>
-    <tr><td>日式壽司</td><td></td><td></td></tr>
-    <tr><td>月光貝肉</td><td></td><td></td></tr>
-    <tr><td>琥光魚片</td><td></td><td></td></tr>
-    <tr><td>巨葉捲心</td><td></td><td></td></tr>
-  </table></div>
-
-  <div class="formula">
-    <div class="parts">
-      <span class="part">🥓 煙燻培根<br><small style="color:var(--sub)">沉重墊底</small></span>
-      <span class="op">＋</span>
-      <span class="part">🥩 龍紋牛肋<br><small style="color:var(--sub)">辛辣 30</small></span>
-      <span class="op">＋</span>
-      <span class="part">🌶️ 辣椒油<br><small style="color:var(--sub)">辛辣 45</small></span>
-    </div>
-    <div class="eq">＝</div>
-    <div class="result">辛辣 75　秒殺大部分顧客 🔥</div>
-  </div>
-
-  <h3>目標牌組（解鎖後）</h3>
-  <div class="tw"><table>
-    <tr><th>食材卡 10 張</th><th>調料卡 3 張</th><th>工具卡 3 張</th></tr>
-    <tr><td>炙烤火腿 🔒</td><td>辣椒油 ✅</td><td>木柄勺 ✅</td></tr>
-    <tr><td>九味大醺 🔒</td><td>黑胡椒粉 🔒</td><td>大廚帽 🔒</td></tr>
-    <tr><td>龍紋牛肋 ✅</td><td>食鹽 ✅</td><td>卡布奇諾 🔒</td></tr>
-    <tr><td>佛跳牆 🔒</td><td></td><td></td></tr>
-    <tr><td>天山雪運 🔒</td><td></td><td></td></tr>
-    <tr><td>咕嚕煎蛋 ✅</td><td></td><td></td></tr>
-    <tr><td>日式壽司 ✅</td><td></td><td></td></tr>
-    <tr><td>黃金炒飯 🔒</td><td></td><td></td></tr>
-    <tr><td>番茄炒蛋 ✅</td><td></td><td></td></tr>
-    <tr><td>巨葉捲心 ✅</td><td></td><td></td></tr>
-  </table></div>
-
-  <div class="formula">
-    <div class="parts">
-      <span class="part">炙烤火腿<br><small style="color:var(--sub)">辛辣102 → 翻倍204</small></span>
-      <span class="op">＋</span>
-      <span class="part">九味大醺<br><small style="color:var(--sub)">辛辣60 → 翻倍120</small></span>
-      <span class="op">＋</span>
-      <span class="part">辣椒油<br><small style="color:var(--sub)">辛辣 45</small></span>
-    </div>
-    <div class="eq">＝</div>
-    <div class="result">辛辣 369　理論一發清場 🔥</div>
-    <div style="font-size:.75em;color:var(--sub);margin-top:5px">黑胡椒粉（辣炒20）使辛辣值翻倍</div>
-  </div>
-
-</div>
-</details>
-
-<!-- ═══ 戰術 ═══ -->
-<details class="section" id="tactics">
-<summary><span class="icon">⚔️</span><span class="label">四、戰術指南</span><span class="arr">›</span></summary>
-<div class="section-body">
-
-  <div class="alert a-info">
-    🃏 <strong>抽牌隨機：</strong>帶多種備案，不能只靠一套<br>
-    👥 <strong>客人順序固定：</strong>打輸後重試可預判危險時機
-  </div>
-
-  <h3>顧客 Buff</h3>
-  <div class="tw"><table>
-    <tr><th>Buff</th><th>應對</th></tr>
-    <tr><td>僅吃最上方 X 層食材</td><td>高美味/辛辣卡放最後（最上層）</td></tr>
-    <tr><td>僅接受含肉類食材料理</td><td>帶龍紋牛肋、椒鹽雞翅等肉類卡</td></tr>
-    <tr><td>只接受不超過 X 層的料理</td><td>控制疊放數量不超過 x 計數</td></tr>
-    <tr><td>每回合獲得 X 點饑餓值</td><td>饑餓自動回升！用辛辣秒殺</td></tr>
-    <tr><td>場上有其他顧客饑餓扣除 -50%</td><td>先清掉別的顧客</td></tr>
-    <tr><td>每次進食後獲得 1 點煩躁</td><td>一次大量美味值清場</td></tr>
-  </table></div>
-
-  <h3>顧客優先順序</h3>
-  <div class="plist">
-    <div class="pi"><div class="pn p1">1</div><div><div class="pt">攪亂意圖</div><div class="pd">打亂場上所有食材 → 立刻上菜 → 上不了：放沉重卡墊底</div></div></div>
-    <div class="pi"><div class="pn p2">2</div><div><div class="pt">磨牙意圖</div><div class="pd">使其他顧客饑餓增加 → 盡快清掉</div></div></div>
-    <div class="pi"><div class="pn p3">3</div><div><div class="pt">抱怨意圖＋高煩躁</div><div class="pd">立刻上菜 → 上不了：疊護盾（烏拉肉醬 / 食鹽 / 戰廚手套）</div></div></div>
-    <div class="pi"><div class="pn p4">4</div><div><div class="pt">低饑餓值顧客</div><div class="pd">一道料理即可清掉 → 快速騰出料理台</div></div></div>
-    <div class="pi"><div class="pn p5">5</div><div><div class="pt">其他正常顧客</div><div class="pd">辛辣組合依序解決</div></div></div>
-  </div>
-
-  <h3>每回合節奏</h3>
-  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 13px;font-size:.83em;line-height:1.9;margin:8px 0;color:var(--text)">
-    <strong style="color:var(--blue2)">開關前</strong> → 記住哪回合哪個客人最危險<br>
-    <strong style="color:var(--blue)">①</strong> 有攪亂：先放沉重卡墊底，趕快完成一道菜<br>
-    <strong style="color:var(--blue)">②</strong> 疊辛辣組合（有什麼辛辣牌就放）<br>
-    <strong style="color:var(--blue)">③</strong> 手牌快空 → 日式壽司補（抽 3）<br>
-    <strong style="color:var(--blue)">④</strong> 料理熟 → 拖給最危險顧客<br>
-    <strong style="color:var(--blue)">⑤</strong> 剩餘精力 → 開第二台備菜
-  </div>
-
-  <h3>新手地雷</h3>
-  <div class="mistakes">
-    <div class="mrow"><div class="mbad">精力全押同一道菜</div><div class="mgood">留精力開第二台</div></div>
-    <div class="mrow"><div class="mbad">調料放在空台</div><div class="mgood">先有食材才能放</div></div>
-    <div class="mrow"><div class="mbad">先服務最餓的顧客</div><div class="mgood">先服務最煩躁的</div></div>
-    <div class="mrow"><div class="mbad">料理台全塞滿</div><div class="mgood">留至少一個空位</div></div>
-    <div class="mrow"><div class="mbad">料理快好了才加道具</div><div class="mgood">還有 2 回合時就放</div></div>
-    <div class="mrow"><div class="mbad">每次打法都一樣</div><div class="mgood">客人固定→重試時調整</div></div>
-    <div class="mrow"><div class="mbad">帶虛無 / 壓力牌</div><div class="mgood">不帶紅酒牛排、咖哩飯糰</div></div>
-    <div class="mrow"><div class="mbad">詛咒卡直接打出</div><div class="mgood">拿著不動，讓虛無銷毀</div></div>
-  </div>
-
-</div>
-</details>
-
-<!-- ═══ 名詞 ═══ -->
-<details class="section" id="glossary">
-<summary><span class="icon">📚</span><span class="label">五、名詞速查</span><span class="arr">›</span></summary>
-<div class="section-body">
-  <div class="glossary">
-    <div class="gi"><div class="gn">壓力</div><div class="gd">扣理智</div></div>
-    <div class="gi"><div class="gn">冥想</div><div class="gd">恢復理智</div></div>
-    <div class="gi"><div class="gn">提神</div><div class="gd">立即得精力</div></div>
-    <div class="gi"><div class="gn">蓄力</div><div class="gd">下回合得精力</div></div>
-    <div class="gi"><div class="gn">守護</div><div class="gd">立即得堅定值</div></div>
-    <div class="gi"><div class="gn">備防</div><div class="gd">下回合得堅定值</div></div>
-    <div class="gi"><div class="gn">一次性</div><div class="gd">打出後銷毀</div></div>
-    <div class="gi"><div class="gn">虛無</div><div class="gd">回合結束在手則銷毀</div></div>
-    <div class="gi"><div class="gn">保留</div><div class="gd">回合結束不入棄牌</div></div>
-    <div class="gi"><div class="gn">派生</div><div class="gd">同星級卡加入棄牌</div></div>
-    <div class="gi"><div class="gn">沉重</div><div class="gd">保護自身及下方不被移動</div></div>
-    <div class="gi"><div class="gn">點綴</div><div class="gd">需先有食材才能放</div></div>
-    <div class="gi"><div class="gn">疊放 X</div><div class="gd">目標料理台放 X 次</div></div>
-    <div class="gi"><div class="gn">分發 X</div><div class="gd">所有料理台各放 X 次</div></div>
-    <div class="gi"><div class="gn">辛辣 X</div><div class="gd">饑餓&lt;辛辣值時歸0</div></div>
-    <div class="gi"><div class="gn">輕鬆</div><div class="gd">降顧客煩躁值</div></div>
-    <div class="gi"><div class="gn">辣炒</div><div class="gd">辛辣值↑；已有則翻倍</div></div>
-    <div class="gi"><div class="gn">鎮靜</div><div class="gd">抱怨傷害 -25%</div></div>
-    <div class="gi"><div class="gn">慢燉</div><div class="gd">烹飪時間增加</div></div>
-    <div class="gi"><div class="gn">快炒</div><div class="gd">烹飪時間減少</div></div>
-    <div class="gi"><div class="gn">過火</div><div class="gd">料理X回合後消失</div></div>
-    <div class="gi"><div class="gn">禁錮</div><div class="gd">X回合無法操作</div></div>
-    <div class="gi"><div class="gn">飽腹</div><div class="gd">X回合煩躁停增長</div></div>
-    <div class="gi"><div class="gn">取悅</div><div class="gd">饑餓扣除量 +25%</div></div>
-    <div class="gi"><div class="gn">中和</div><div class="gd">美味+X×食材種類數</div></div>
-    <div class="gi"><div class="gn">提鮮</div><div class="gd">隨機一個食材美味↑</div></div>
-  </div>
-</div>
-</details>
-
 </main>
 
-<footer>© 2026 dwm331 &nbsp;·&nbsp; <a href="../index.html">← 返回首頁</a></footer>
+<footer>
+  © 2026 dwm331 &nbsp;·&nbsp; <a href="../index.html">← 返回全站首頁</a>
+</footer>
 
-<script>
-// Section nav active highlight on scroll
-const sections = document.querySelectorAll('details.section');
-const navLinks = document.querySelectorAll('.secnav a');
-const obs = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      const id='#'+e.target.id;
-      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
-    }
-  });
-},{threshold:.2});
-sections.forEach(s=>obs.observe(s));
-</script>
 </body>
 </html>
