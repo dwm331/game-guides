@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'sky')</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>烏拉餐廳 攻略 — Game Guides</title>
 <meta name="description" content="烏拉餐廳 Ulala: Idle Adventure 新手攻略、圖鑑、牌組規劃">
 <style>
-:root{
-  --bg:#0a0f1a;--bg2:#111827;--bg3:#1a2535;--bg4:#1e293b;
-  --text:#e2e8f0;--sub:#94a3b8;--dim:#64748b;
-  --blue:#0ea5e9;--blue2:#38bdf8;--blue3:#0284c7;--blue4:#0c4a6e;
-  --border:#1e293b;--shadow:0 4px 16px rgba(0,0,0,.5);
-  --red:#f87171;--green:#4ade80;--gold:#fbbf24;--orange:#fb923c;--purple:#c084fc;
+[data-theme="sky"],:root{
+  --bg:#07111c;--bg2:#0c1a27;--bg3:#102030;--bg4:#172d3e;
+  --text:#c5dce8;--sub:#78a8c0;--dim:#487888;
+  --blue:#50bcd6;--blue2:#7acfe0;--blue3:#3099b5;--blue4:#0d2d3e;
+  --border:#112332;--shadow:0 4px 16px rgba(0,5,12,.65);
+  --red:#d96868;--green:#52b068;--gold:#c9a040;--orange:#c97040;--purple:#9b7ac0;
+}
+[data-theme="ink"]{
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1c1c1c;--bg4:#242424;
+  --text:#e0e0e0;--sub:#888888;--dim:#505050;
+  --blue:#a0a0a0;--blue2:#c8c8c8;--blue3:#686868;--blue4:#282828;
+  --border:#222222;--shadow:0 4px 16px rgba(0,0,0,.85);
+  --red:#c05050;--green:#449955;--gold:#a07828;--orange:#a06038;--purple:#7855a0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Segoe UI',sans-serif;font-size:15px;line-height:1.7}
@@ -42,7 +50,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
 /* ── Hero ── */
 .hero{
-  background:linear-gradient(135deg,#0c1829 0%,#0c3356 50%,#0c1829 100%);
+  background:linear-gradient(135deg,#07111c 0%,#0a2d42 50%,#07111c 100%);
   padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--border);
 }
 .hero h1{font-size:1.5em;font-weight:900;letter-spacing:2px;color:var(--blue2)}
@@ -96,7 +104,7 @@ tr:hover td{background:var(--bg3)}
 .r{background:#1e0000;color:var(--red);border:1px solid #5a0000}
 .o{background:#1e0e00;color:var(--orange);border:1px solid #5a2a00}
 .g{background:#001e00;color:var(--green);border:1px solid #005a00}
-.b{background:#001428;color:var(--blue2);border:1px solid var(--blue4)}
+.b{background:#051e30;color:var(--blue2);border:1px solid var(--blue4)}
 .p{background:#1a0028;color:var(--purple);border:1px solid #4a0080}
 .y{background:#1a1200;color:var(--gold);border:1px solid #5a3a00}
 .rec{color:var(--gold)}
@@ -107,7 +115,7 @@ tr:hover td{background:var(--bg3)}
 
 /* ── Alert ── */
 .alert{border-radius:8px;padding:10px 13px;margin:8px 0;font-size:.83em;line-height:1.6}
-.a-info{background:#0c1829;border-left:3px solid var(--blue);color:#bae6fd}
+.a-info{background:#091828;border-left:3px solid var(--blue);color:#b0d5e8}
 .a-tip{background:#001a00;border-left:3px solid var(--green);color:#bbf7d0}
 .a-warn{background:#1a0e00;border-left:3px solid var(--orange);color:#fed7aa}
 .a-danger{background:#1a0000;border-left:3px solid var(--red);color:#fecaca}
@@ -129,7 +137,7 @@ tr:hover td{background:var(--bg3)}
 .pi{display:flex;gap:10px;align-items:flex-start;background:var(--bg2);border-radius:8px;padding:9px 12px;border:1px solid var(--border)}
 .pn{min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82em;flex-shrink:0}
 .p1{background:#7f0000;color:#fca5a5}.p2{background:#4a0000;color:#fca5a5}
-.p3{background:#7a3800;color:#fed7aa}.p4{background:#14532d;color:#bbf7d0}.p5{background:#1e3a5f;color:#bae6fd}
+.p3{background:#7a3800;color:#fed7aa}.p4{background:#14532d;color:#bbf7d0}.p5{background:#1a3d55;color:#b0d5e8}
 .pt{font-weight:700;font-size:.85em;margin-bottom:1px}
 .pd{font-size:.76em;color:var(--sub)}
 
@@ -163,6 +171,16 @@ tr:hover td{background:var(--bg3)}
 
 footer{text-align:center;font-size:.72em;color:var(--dim);padding:20px 16px;border-top:1px solid var(--border)}
 footer a{color:var(--blue);text-decoration:none}
+/* ── Ink Theme Overrides ── */
+[data-theme="ink"] .hero{background:linear-gradient(135deg,#0a0a0a 0%,#1c1c1c 50%,#0a0a0a 100%)}
+[data-theme="ink"] .a-info{background:#101010;color:#b8b8b8}
+[data-theme="ink"] .b{background:#141414;border-color:#303030}
+[data-theme="ink"] .p5{background:#282828;color:#c8c8c8}
+[data-theme="ink"] .mbad{background:#140808;border-color:#402020}
+[data-theme="ink"] .mgood{background:#081408;border-color:#204020}
+/* ── Theme Toggle Button ── */
+.theme-btn{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:22px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:1.3em;cursor:pointer;z-index:999;box-shadow:var(--shadow);transition:.2s;display:flex;align-items:center;justify-content:center;padding:0}
+.theme-btn:hover{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -342,7 +360,7 @@ footer a{color:var(--blue);text-decoration:none}
     <tr><td><strong>大廚上衣</strong></td><td><span class="tag b">備防3</span><span class="tag p">派生</span></td><td class="num">0</td><td><span class="rec2">⭐⭐ 免費+備防+每輪補牌，核心</span></td></tr>
     <tr><td>戰廚手套</td><td><span class="tag b">守護1</span></td><td class="num">1</td><td><span class="rec">⭐ 基礎防禦，穩定</span></td></tr>
     <tr><td>木柄勺</td><td><span class="tag g">提鮮6</span><span class="tag g">中和2</span></td><td class="num">1</td><td><span class="rec">⭐ 提升食材美味+中和放大</span></td></tr>
-    <tr><td>倒刺鉗</td><td><span class="tag r">壓力10</span>；蓄力1；純味觸發提鮮6</td><td class="num">?</td><td><span class="bad">❌ 壓力10傷自己</span></td></tr>
+    <tr><td>倒刺鉗</td><td><span class="tag r">壓力10</span>；蓄力1；純味觸發提鮮6</td><td class="num">1</td><td><span class="bad">❌ 壓力10傷自己</span></td></tr>
     <!-- 以下未解鎖 -->
     <tr class="lock"><td>鐵鏟 🔒</td><td><span class="tag r">辣炒8</span></td><td class="num">1</td><td><span class="rec">⭐ 辛辣路線輔助</span></td></tr>
     <tr class="lock"><td>大廚帽 🔒</td><td><span class="tag b">守護1</span><span class="tag b">備防5</span></td><td class="num">1</td><td><span class="rec2">⭐⭐ 雙重防禦，防禦路線必備</span></td></tr>
@@ -373,7 +391,7 @@ footer a{color:var(--blue);text-decoration:none}
     <tr><td>全麥吐司</td><td></td><td></td></tr>
     <tr><td>日式壽司</td><td></td><td></td></tr>
     <tr><td>月光貝肉</td><td></td><td></td></tr>
-    <tr><td>琥光魚片</td><td></td><td></td></tr>
+    <tr><td>琉光魚片</td><td></td><td></td></tr>
     <tr><td>巨葉捲心</td><td></td><td></td></tr>
   </table></div>
 
@@ -608,9 +626,11 @@ footer a{color:var(--blue);text-decoration:none}
 
 </main>
 
+<button class="theme-btn" id="themeToggle" aria-label="切換主題"></button>
 <footer>© 2026 dwm331 &nbsp;·&nbsp; <a href="./index.html">← 返回遊戲首頁</a></footer>
 
 <script>
+(function(){var r=document.documentElement,b=document.getElementById('themeToggle');function a(t){r.setAttribute('data-theme',t);localStorage.setItem('theme',t);b.textContent=t==='sky'?'🌙':'☀️';}a(localStorage.getItem('theme')||'sky');b.addEventListener('click',()=>a(r.dataset.theme==='sky'?'ink':'sky'));})();
 const sections = document.querySelectorAll('details.section');
 const navLinks = document.querySelectorAll('.secnav a');
 const obs = new IntersectionObserver(entries=>{

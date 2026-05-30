@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'sky')</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Guides — dwm331</title>
 <meta name="description" content="dwm331 個人遊戲攻略站">
 <style>
-:root{
-  --bg:#0a0f1a;--bg2:#111827;--bg3:#1e293b;
-  --text:#e2e8f0;--sub:#94a3b8;
-  --blue:#0ea5e9;--blue2:#38bdf8;--blue3:#0284c7;
-  --border:#1e293b;--shadow:0 4px 16px rgba(0,0,0,.5);
+[data-theme="sky"],:root{
+  --bg:#07111c;--bg2:#0c1a27;--bg3:#112332;
+  --text:#c5dce8;--sub:#78a8c0;
+  --blue:#50bcd6;--blue2:#7acfe0;--blue3:#3099b5;--blue4:#0d2d3e;
+  --border:#112332;--shadow:0 4px 16px rgba(0,5,12,.65);
+}
+[data-theme="ink"]{
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1c1c1c;
+  --text:#e0e0e0;--sub:#888888;
+  --blue:#a0a0a0;--blue2:#c8c8c8;--blue3:#686868;--blue4:#282828;
+  --border:#222222;--shadow:0 4px 16px rgba(0,0,0,.85);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
 
 header{
   padding:32px 16px 24px;text-align:center;
-  background:linear-gradient(180deg,#0c1829,var(--bg));
+  background:linear-gradient(180deg,#091828,var(--bg));
 }
 header h1{font-size:1.6em;font-weight:900;letter-spacing:3px;color:var(--blue2)}
 header p{color:var(--sub);font-size:.85em;margin-top:6px}
@@ -50,6 +57,9 @@ main{padding:16px;max-width:860px;margin:0 auto}
 .no-result{text-align:center;color:var(--sub);padding:48px 0;display:none}
 
 footer{text-align:center;font-size:.72em;color:var(--sub);padding:24px 16px;border-top:1px solid var(--border);margin-top:24px}
+[data-theme="ink"] header{background:linear-gradient(180deg,#181818,var(--bg))}
+.theme-btn{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:22px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:1.3em;cursor:pointer;z-index:999;box-shadow:var(--shadow);transition:.2s;display:flex;align-items:center;justify-content:center;padding:0}
+.theme-btn:hover{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -68,7 +78,7 @@ footer{text-align:center;font-size:.72em;color:var(--sub);padding:24px 16px;bord
   <div class="game-grid" id="gameGrid">
 
     <a class="game-card" href="./ulala-idle-adventure/index.html" data-name="烏拉餐廳 ulala idle adventure">
-      <div class="card-cover" style="background:linear-gradient(135deg,#0c1829,#0369a1)">🍳</div>
+      <div class="card-cover" style="background:linear-gradient(135deg,var(--bg3),var(--blue3))">🍳</div>
       <div class="card-body">
         <div class="card-name">不休的烏拉拉</div>
         <div class="card-en">Ulala: Idle Adventure</div>
@@ -80,6 +90,7 @@ footer{text-align:center;font-size:.72em;color:var(--sub);padding:24px 16px;bord
   <div class="no-result" id="noResult">找不到符合的遊戲</div>
 </main>
 
+<button class="theme-btn" id="themeToggle" aria-label="切換主題"></button>
 <footer>© 2026 dwm331 &nbsp;·&nbsp; MIT License</footer>
 
 <script>
@@ -92,6 +103,11 @@ input.addEventListener('input',()=>{
   cards.forEach(c=>{const m=c.dataset.name.toLowerCase().includes(q);c.style.display=m?'':'none';if(m)n++;});
   noResult.style.display=n===0?'block':'none';
 });
+const root=document.documentElement;
+const themeBtn=document.getElementById('themeToggle');
+function applyTheme(t){root.setAttribute('data-theme',t);localStorage.setItem('theme',t);themeBtn.textContent=t==='sky'?'🌙':'☀️';}
+applyTheme(localStorage.getItem('theme')||'sky');
+themeBtn.addEventListener('click',()=>applyTheme(root.dataset.theme==='sky'?'ink':'sky'));
 </script>
 </body>
 </html>
